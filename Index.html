@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shark Tank India - Analytics Dashboard</title>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1600px;
+    margin: 0 auto;
+}
+
+.header {
+    background: white;
+    padding: 40px;
+    border-radius: 12px;
+    margin-bottom: 30px;
+}
+
+.header h1 {
+    font-size: 42px;
+    color: #333;
+}
+
+.kpi-section {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+.kpi-card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.kpi-value {
+    font-size: 32px;
+    font-weight: bold;
+    color: #667eea;
+}
+
+.chart-section {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(600px, 1fr));
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.chart-card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+}
+
+.chart-container {
+    height: 400px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="header">
+    <h1>🦈 Shark Tank India Analytics Dashboard</h1>
+    <p>Basic Dashboard</p>
+</div>
+
+<div class="kpi-section">
+    <div class="kpi-card">
+        <div>Total Pitches</div>
+        <div class="kpi-value">117</div>
+    </div>
+
+    <div class="kpi-card">
+        <div>Deals Made</div>
+        <div class="kpi-value">65</div>
+    </div>
+</div>
+
+<div class="chart-section">
+
+<div class="chart-card">
+    <h3>Deal vs Rejected</h3>
+    <div class="chart-container">
+        <canvas id="dealChart"></canvas>
+    </div>
+</div>
+
+</div>
+
+</div>
+
+<script>
+const ctx = (id) => document.getElementById(id);
+
+new Chart(ctx('dealChart'), {
+    type: 'doughnut',
+    data: {
+        labels: ['Deals', 'Rejected'],
+        datasets: [{
+            data: [65, 52],
+            backgroundColor: ['#48bb78', '#f56565']
+        }]
+    }
+});
+</script>
+
+</body>
+</html>
